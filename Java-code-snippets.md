@@ -105,6 +105,33 @@ false
 **Explanation:**
 - `StringBuilder` does not override `equals()`, so it uses the default `Object.equals()`, which checks **reference equality**, not content.
 
+**2. What will be the output of this tricky String code?**
+
+```java
+public class Test {
+    public static void main(String[] args) {
+        String s1 = "Java";
+        String s2 = new String("Java");
+        String s3 = "Java";
+
+        System.out.println(s1 == s2);
+        System.out.println(s1 == s3);
+        System.out.println(s1.equals(s2));
+    }
+}
+```
+
+**Output:**
+```
+false
+true
+true
+```
+
+**Explanation:**
+- `s1 == s2` is `false` because `s2` is a new object in heap memory.
+- `s1 == s3` is `true` because both refer to the same string literal in the string pool.
+- `.equals()` compares the values, which are the same.
 ---
 
 ## Exception handling
