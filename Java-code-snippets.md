@@ -304,6 +304,7 @@ public class UnicodeLength {
         System.out.println(str.length());
     }
 }
+```
 **Output:**
 ```
 3
