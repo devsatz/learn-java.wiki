@@ -1,50 +1,352 @@
 # Tricky Java Questions with Solutions
 
-## Inheritance and polymorphism
-**1. What will be the output of the below code?**
+# **Inheritance & Polymorphism in Java**
+
+## **1. What will be the output of method overriding with instance and static methods?**
 
 ```java
-class A {
-    int i = 10;
-
-    public A() {
-        System.out.println("A Constructor: i = " + i);
-        print();
-        i = 20;
+class Parent {
+    void instanceMethod() {
+        System.out.println("Instance Method in Parent");
     }
-
-    void print() {
-        System.out.println("A print: i = " + i);
+    
+    static void staticMethod() {
+        System.out.println("Static Method in Parent");
     }
 }
 
-class B extends A {
-    int i = 30;
-
-    public B() {
-        System.out.println("B Constructor: i = " + i);
+class Child extends Parent {
+    @Override
+    void instanceMethod() {
+        System.out.println("Instance Method in Child");
     }
 
-    void print() {
-        System.out.println("B print: i = " + i);
+    static void staticMethod() {
+        System.out.println("Static Method in Child");
     }
+}
 
+public class MethodHidingExample {
     public static void main(String[] args) {
-        A obj = new B();
+        Parent obj = new Child();
+        obj.instanceMethod();  // Method overriding (calls Child’s instanceMethod)
+        obj.staticMethod();    // Static method hiding (calls Parent’s staticMethod)
     }
 }
 ```
 
-**Output:**
+### **Output:**
 ```
-A Constructor: i = 10
-B print: i = 0
-B Constructor: i = 30
+Instance Method in Child
+Static Method in Parent
 ```
 
-**Explanation:**
-- The constructor of `A` calls `print()`, but since `B` overrides `print()`, it executes `B`'s version.
-- At this point, `B`'s field `i` is not initialized yet, so it prints `0`.
+### **Explanation:**
+- **Instance methods follow runtime polymorphism**, so the method from `Child` class is called.
+- **Static methods are not overridden** but hidden. They are resolved at **compile time** based on the reference type.
+
+---
+
+## **2. What happens when a child class constructor calls a parent constructor explicitly?**
+
+```java
+class Parent {
+    Parent(int x) {
+        System.out.println("Parent Constructor: " + x);
+    }
+}
+
+class Child extends Parent {
+    Child() {
+        super(10); // Explicitly calling Parent class constructor
+        System.out.println("Child Constructor");
+    }
+}
+
+public class ConstructorExample {
+    public static void main(String[] args) {
+        new Child();
+    }
+}
+```
+
+### **Output:**
+```
+Parent Constructor: 10
+Child Constructor
+```
+
+### **Explanation:**
+- A **child class constructor must call** the **parent class constructor**.
+- If the parent class has **parameterized constructors**, we must explicitly call `super(arguments)`.
+
+---
+
+## **3. Can we override a private method in Java?**
+
+```java
+class Parent {
+    private void display() {
+        System.out.println("Private method in Parent");
+    }
+}
+
+class Child extends Parent {
+    private void display() {  // Not overriding, it's a new method
+        System.out.println("Private method in Child");
+    }
+}
+
+public class PrivateMethodExample {
+    public static void main(String[] args) {
+        Parent obj = new Child();
+        // obj.display(); // Compile-time error
+    }
+}
+```
+
+### **Explanation:**
+- **Private methods are not inherited**, so overriding is **not possible**.
+- The `display()` method in `Child` is a completely **new method**, not an overridden method.
+
+---
+
+## **4. What happens if a method in a child class has a different return type? (Covariant Return Types)**
+
+```java
+class Parent {
+    Parent getInstance() {
+        return this;
+    }
+}
+
+class Child extends Parent {
+    @Override
+    Child getInstance() {  // Covariant return type
+        return this;
+    }
+}
+
+public class CovariantExample {
+    public static void main(String[] args) {
+        Parent obj = new Child();
+        System.out.println(obj.getInstance().getClass().getSimpleName()); // Child
+    }
+}
+```
+
+### **Output:**
+```
+Child
+```
+
+### **Explanation:**
+- **Covariant return types** allow the overriding method to return a **subtype** of the return type in the parent class.
+
+---
+
+## **5. What happens when a child class does not override an abstract method?**
+
+```java
+abstract class Parent {
+    abstract void show();
+}
+
+class Child extends Parent {
+    // No override
+}
+
+public class AbstractExample {
+    public static void main(String[] args) {
+        // Parent obj = new Child();  // Compile-time error
+    }
+}
+```
+
+### **Explanation:**
+- If `Child` does not override the **abstract method**, then it also becomes an **abstract class**.
+- **If we try to instantiate Child, it will cause a compile-time error.**
+
+---
+
+## **6. Can a constructor be overridden in Java?**
+
+```java
+class Parent {
+    Parent() {
+        System.out.println("Parent Constructor");
+    }
+}
+
+class Child extends Parent {
+    Child() {
+        System.out.println("Child Constructor");
+    }
+}
+
+public class ConstructorOverridingExample {
+    public static void main(String[] args) {
+        new Child();
+    }
+}
+```
+
+### **Output:**
+```
+Parent Constructor
+Child Constructor
+```
+
+### **Explanation:**
+- **Constructors cannot be overridden** because they are not inherited.
+- **Constructors of parent classes are always called first** when creating an object of a child class.
+
+---
+
+## **7. What happens if a parent and child class have the same method but different exceptions?**
+
+```java
+class Parent {
+    void show() throws Exception {
+        System.out.println("Parent method");
+    }
+}
+
+class Child extends Parent {
+    // @Override
+    void show() throws RuntimeException {  // Allowed: Unchecked exception
+        System.out.println("Child method");
+    }
+}
+
+public class ExceptionExample {
+    public static void main(String[] args) {
+        Parent obj = new Child();
+        obj.show();
+    }
+}
+```
+
+### **Output:**
+```
+Child method
+```
+
+### **Explanation:**
+- A child class can **only throw the same or a subclass of the exception** thrown by the parent method.
+- **Checked exceptions must match, but unchecked exceptions are allowed to change.**
+
+---
+
+## **8. What happens when we call `super()` inside a method (not constructor)?**
+
+```java
+class Parent {
+    void display() {
+        System.out.println("Parent method");
+    }
+}
+
+class Child extends Parent {
+    void display() {
+        super.display();  // Calling Parent’s method
+        System.out.println("Child method");
+    }
+}
+
+public class SuperMethodExample {
+    public static void main(String[] args) {
+        Child obj = new Child();
+        obj.display();
+    }
+}
+```
+
+### **Output:**
+```
+Parent method
+Child method
+```
+
+### **Explanation:**
+- `super.display();` **explicitly calls the parent class method** before executing the child class method.
+
+---
+
+## **9. What happens when a method has the same name in both an interface and a class?**
+
+```java
+interface A {
+    default void show() {
+        System.out.println("Interface A");
+    }
+}
+
+class B {
+    void show() {
+        System.out.println("Class B");
+    }
+}
+
+class C extends B implements A {
+    // No need to override `show()`, Class B wins
+}
+
+public class DiamondProblemExample {
+    public static void main(String[] args) {
+        C obj = new C();
+        obj.show();  // Class B’s method wins
+    }
+}
+```
+
+### **Output:**
+```
+Class B
+```
+
+### **Explanation:**
+- **Class wins over an interface** if there’s a conflict in method resolution.
+- **Class `C` inherits `show()` from `B`**, so the interface method is ignored.
+
+---
+
+## **10. What is the output when a parent class reference holds a child object but calls its own method?**
+
+```java
+class Parent {
+    void show() {
+        System.out.println("Parent method");
+    }
+}
+
+class Child extends Parent {
+    void show() {
+        System.out.println("Child method");
+    }
+    
+    void special() {
+        System.out.println("Child-specific method");
+    }
+}
+
+public class ReferenceExample {
+    public static void main(String[] args) {
+        Parent obj = new Child();
+        obj.show();    // Calls Child's method (Polymorphism)
+        // obj.special();  // Compile-time error
+    }
+}
+```
+
+### **Output:**
+```
+Child method
+```
+
+### **Explanation:**
+- **Dynamic method dispatch (runtime polymorphism) calls the overridden method of the child.**
+- **Parent reference cannot access child-specific methods.**
 
 ---
 
