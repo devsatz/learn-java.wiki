@@ -105,18 +105,21 @@ Welcome to the learn-java wiki!
 ## 14. Design Patterns in Java
 - Singleton, Factory, Builder Patterns
 - Observer, Strategy, Decorator Patterns
-- [SOLID Principles in Java](https://github.com/devsatz/learn-java/wiki/Solid-principles)
 
-## 15. Advanced Java Topics
+## 15. [SOLID Principles in Java](https://github.com/devsatz/learn-java/wiki/Solid-principles)
+
+## 16. Advanced Java Topics
 - Reflection API
 - Dynamic Proxy
 - Annotations and Meta-Annotations
 - Aspect-Oriented Programming (AOP)
 
-## 16. Interview Questions and Best Practices
+## 17. Interview Questions and Best Practices
 - Common Java Interview Questions
 - Best Practices for Writing Efficient Java Code
 - Java Coding Challenges
+
+## 18. [Java code snippets with solutions]
 
 ---
 
