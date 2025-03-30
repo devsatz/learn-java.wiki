@@ -214,7 +214,7 @@ class Chef implements Workable, Eatable {
 }
 ```
 
-## Dependency Inversion Principle (DIP)
+## 5. Dependency Inversion Principle (DIP)
 > Depend on abstractions, not on concrete implementations.
 #### ✅ Key Idea
 * High-level modules should not depend on low-level modules. Both should depend on abstractions.
