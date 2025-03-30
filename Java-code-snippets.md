@@ -35,14 +35,14 @@ class B extends A {
 }
 ```
 
-### **Output:**
+**Output:**
 ```
 A Constructor: i = 10
 B print: i = 0
 B Constructor: i = 30
 ```
 
-### **Explanation:**
+**Explanation:**
 - The constructor of `A` calls `print()`, but since `B` overrides `print()`, it executes `B`'s version.
 - At this point, `B`'s field `i` is not initialized yet, so it prints `0`.
 
@@ -72,12 +72,12 @@ class Test extends Thread {
 }
 ```
 
-### **Possible Output:**
+**Possible Output:**
 ```
 main main main main main main Thread-0 Thread-0 Thread-0 Thread-1 Thread-1 Thread-1
 ```
 
-### **Explanation:**
+**Explanation:**
 - `t1.run();` and `t2.run();` are normal method calls, so they execute in the `main` thread.
 - `t1.start();` and `t2.start();` start new threads.
 
@@ -97,12 +97,12 @@ public class Test {
 }
 ```
 
-### **Output:**
+**Output:**
 ```
 false
 ```
 
-### **Explanation:**
+**Explanation:**
 - `StringBuilder` does not override `equals()`, so it uses the default `Object.equals()`, which checks **reference equality**, not content.
 
 ---
@@ -128,12 +128,12 @@ public class Test {
 }
 ```
 
-### **Output:**
+**Output:**
 ```
 3
 ```
 
-### **Explanation:**
+**Explanation:**
 - **`finally` block always executes** and overrides the return value.
 ---
 ## Collections
@@ -153,12 +153,12 @@ public class Test {
 }
 ```
 
-### **Output:**
+**Output:**
 ```
 20
 ```
 
-### **Explanation:**
+**Explanation:**
 - `HashMap` allows **one null key**, so the second `put(null, 20)` overwrites the first.
 
 **2. What will be the output of this tricky LinkedHashMap code?**
@@ -180,12 +180,12 @@ public class Test {
 }
 ```
 
-### **Output:**
+**Output:**
 ```
 Three One Two
 ```
 
-### **Explanation:**
+**Explanation:**
 - `LinkedHashMap` maintains insertion order, so elements are retrieved in the order they were inserted.
 
 **3. What will be the output of this tricky TreeSet code?**
@@ -206,12 +206,12 @@ public class Test {
 }
 ```
 
-### **Output:**
+**Output:**
 ```
 [apple, banana, orange]
 ```
 
-### **Explanation:**
+**Explanation:**
 - `TreeSet` stores elements in **sorted order** and does not allow duplicates.
 
 **4. What will be the output of this tricky PriorityQueue code?**
@@ -233,12 +233,12 @@ public class Test {
 }
 ```
 
-### **Output:**
+**Output:**
 ```
 5 10 20
 ```
 
-### **Explanation:**
+**Explanation:**
 - `PriorityQueue` maintains a **min-heap** by default, so the smallest element is removed first.
 
 **5. What will be the output of this tricky HashMap iteration code?**
@@ -260,12 +260,12 @@ public class Test {
 }
 ```
 
-### **Output:**
+**Output:**
 ```
 Exception in thread "main" java.util.ConcurrentModificationException
 ```
 
-### **Explanation:**
+**Explanation:**
 - Modifying a `HashMap` while iterating using `keySet()` leads to `ConcurrentModificationException`.
 
 **6. What will be the output of this tricky List sorting code?**
@@ -282,12 +282,12 @@ public class Test {
 }
 ```
 
-### **Output:**
+**Output:**
 ```
 [Banana, apple, cherry]
 ```
 
-### **Explanation:**
+**Explanation:**
 - Sorting is case-sensitive, and uppercase letters come before lowercase letters in ASCII.
 
 **7. What will be the output of this tricky Vector code?**
@@ -309,12 +309,12 @@ public class Test {
 }
 ```
 
-### **Output:**
+**Output:**
 ```
 Exception in thread "main" java.util.ConcurrentModificationException
 ```
 
-### **Explanation:**
+**Explanation:**
 - Even though `Vector` is synchronized, modifying it during iteration leads to `ConcurrentModificationException`.
 
 ---
@@ -334,13 +334,13 @@ public class Test {
 }
 ```
 
-### **Output:**
+**Output:**
 ```
 false
 true
 ```
 
-### **Explanation:**
+**Explanation:**
 - Java caches integers between `-128` and `127`. So `c` and `d` refer to the same object.
 - `a` and `b` are outside this range, so separate objects are created.
 
