@@ -320,7 +320,7 @@ Exception in thread "main" java.util.ConcurrentModificationException
 ---
 ## Other topics
 
-## 1. What will be the output of the below code?
+**1. What will be the output of the below code?**
 
 ```java
 public class Test {
