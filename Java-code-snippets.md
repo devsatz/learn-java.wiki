@@ -132,6 +132,26 @@ true
 - `s1 == s2` is `false` because `s2` is a new object in heap memory.
 - `s1 == s3` is `true` because both refer to the same string literal in the string pool.
 - `.equals()` compares the values, which are the same.
+
+**3. What will be the output of this tricky substring code?**
+
+```java
+public class Test {
+    public static void main(String[] args) {
+        String s = "abcdef";
+        s = s.substring(2, 4);
+        System.out.println(s);
+    }
+}
+```
+
+**Output:**
+```
+cd
+```
+
+**Explanation:**
+- `substring(2,4)` extracts characters from index 2 to 3 (`'c'` and `'d'`).
 ---
 
 ## Exception handling
