@@ -1111,34 +1111,570 @@ public class FormatPrecision {
 * `%.2f` formats a floating-point number with two decimal places, rounding the result.
 ---
 
-## Exception handling
-**1. What will be the output of this tricky try-catch-finally code?**
+## Exception Handling
+
+**1. What happens if an exception is thrown but not caught?**  
 
 ```java
-public class Test {
+public class UncaughtExceptionExample {
     public static void main(String[] args) {
-        System.out.println(testMethod());
+        int result = 10 / 0; // Throws ArithmeticException
+        System.out.println("This line will not execute");
     }
+}
+```
 
-    static int testMethod() {
+**Output:**  
+```
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+```
+
+**Explanation:**  
+- If an exception is **not caught**, the program **terminates** and the JVM prints a stack trace.  
+
+---
+
+**2. Can we catch multiple exceptions in a single `catch` block?**  
+
+```java
+public class MultiCatchExample {
+    public static void main(String[] args) {
         try {
-            return 1;
-        } catch (Exception e) {
-            return 2;
-        } finally {
-            return 3;
+            int arr[] = new int[5];
+            arr[10] = 50 / 0;
+        } catch (ArithmeticException | ArrayIndexOutOfBoundsException e) {
+            System.out.println("Exception caught: " + e);
         }
     }
 }
 ```
 
-**Output:**
+**Output:**  
 ```
-3
+Exception caught: java.lang.ArithmeticException: / by zero
 ```
 
-**Explanation:**
-- **`finally` block always executes** and overrides the return value.
+**Explanation:**  
+- Java allows multiple exceptions to be caught in **one `catch` block** using `|`.  
+
+---
+
+**3. Can we use `finally` without `catch`?**  
+
+```java
+public class FinallyWithoutCatchExample {
+    public static void main(String[] args) {
+        try {
+            System.out.println("Try block executed");
+        } finally {
+            System.out.println("Finally block executed");
+        }
+    }
+}
+```
+
+**Output:**  
+```
+Try block executed  
+Finally block executed
+```
+
+**Explanation:**  
+- `finally` can be used **without `catch`**, ensuring that cleanup code runs.  
+
+---
+
+**4. What happens when an exception is thrown inside `finally`?**  
+
+```java
+public class ExceptionInFinallyExample {
+    public static void main(String[] args) {
+        try {
+            System.out.println("Try block executed");
+            throw new RuntimeException("Exception in try");
+        } finally {
+            System.out.println("Finally block executed");
+            throw new RuntimeException("Exception in finally"); // This overrides the try exception
+        }
+    }
+}
+```
+
+**Output:**  
+```
+Try block executed  
+Finally block executed  
+Exception in thread "main" java.lang.RuntimeException: Exception in finally
+```
+
+**Explanation:**  
+- If an exception occurs in `finally`, it **overrides** any previous exception.  
+
+---
+
+**5. What is the difference between `throw` and `throws`?**  
+
+```java
+public class ThrowThrowsExample {
+    static void test() throws Exception { // Declares an exception
+        throw new Exception("Exception thrown"); // Actually throws an exception
+    }
+
+    public static void main(String[] args) throws Exception {
+        test();
+    }
+}
+```
+
+**Explanation:**  
+- **`throw`** is used to **throw an exception**.  
+- **`throws`** is used in method signature to **declare exceptions**.  
+
+---
+
+**6. Can we have `try` without `catch` or `finally`?**  
+
+```java
+public class TryWithoutCatchFinally {
+    public static void main(String[] args) {
+        try {
+            System.out.println("Try block executed");
+        }
+    }
+}
+```
+
+**Compilation Error:**  
+```
+'try' without 'catch', 'finally' or resource declaration
+```
+
+**Explanation:**  
+- A `try` block **must be followed by either `catch` or `finally`**.  
+
+---
+
+**7. Can `finally` block have return statement?**  
+
+```java
+public class FinallyWithReturn {
+    public static int test() {
+        try {
+            return 10;
+        } finally {
+            return 20; // Overrides the try return
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(test());
+    }
+}
+```
+
+**Output:**  
+```
+20
+```
+
+**Explanation:**  
+- If `finally` has a `return`, it **overrides** the `try` return value.  
+
+---
+
+**8. What happens if an exception occurs in a `catch` block?**  
+
+```java
+public class ExceptionInCatch {
+    public static void main(String[] args) {
+        try {
+            int x = 10 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("Handling exception");
+            int y = 10 / 0; // Another exception
+        }
+    }
+}
+```
+
+**Output:**  
+```
+Handling exception  
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+```
+
+**Explanation:**  
+- If another exception occurs in `catch`, it **propagates further**, possibly terminating the program.  
+
+---
+
+**9. Can we catch an exception thrown by a `finally` block?**  
+
+```java
+public class ExceptionFromFinally {
+    public static void main(String[] args) {
+        try {
+            System.out.println("Try block executed");
+        } finally {
+            throw new RuntimeException("Exception in finally");
+        }
+    }
+}
+```
+
+**Output:**  
+```
+Try block executed  
+Exception in thread "main" java.lang.RuntimeException: Exception in finally
+```
+
+**Explanation:**  
+- Exceptions from `finally` are **not catchable** within the same try-catch block.  
+
+---
+
+**10. Can we throw `null` as an exception?**  
+
+```java
+public class NullExceptionExample {
+    public static void main(String[] args) {
+        throw null; // Throws NullPointerException
+    }
+}
+```
+
+**Output:**  
+```
+Exception in thread "main" java.lang.NullPointerException
+```
+
+**Explanation:**  
+- Throwing `null` results in a **`NullPointerException`**.  
+
+**11. What happens if `System.exit(0)` is called inside `finally`?**  
+
+```java
+public class ExitInFinally {
+    public static void main(String[] args) {
+        try {
+            System.out.println("Try block executed");
+            System.exit(0); // JVM terminates
+        } finally {
+            System.out.println("Finally block executed"); // Never executes
+        }
+    }
+}
+```
+
+**Output:**  
+```
+Try block executed
+```
+
+**Explanation:**  
+- `System.exit(0)` **terminates** the JVM immediately, so the `finally` block **never executes**.  
+
+---
+
+**12. Can we have multiple `finally` blocks?**  
+
+```java
+public class MultipleFinallyBlocks {
+    public static void main(String[] args) {
+        try {
+            System.out.println("Try block executed");
+        } finally {
+            System.out.println("Finally block 1 executed");
+        }
+        // No second finally allowed
+    }
+}
+```
+
+**Compilation Error:**  
+```
+'finally' block not allowed here
+```
+
+**Explanation:**  
+- A `try` block **can only have one `finally` block**.  
+
+---
+
+**13. Can an exception be caught multiple times?**  
+
+```java
+public class MultipleCatchExample {
+    public static void main(String[] args) {
+        try {
+            int x = 10 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("Caught in first catch");
+        } catch (Exception e) {
+            System.out.println("Caught in second catch");
+        }
+    }
+}
+```
+
+**Output:**  
+```
+Caught in first catch
+```
+
+**Explanation:**  
+- **An exception is caught only once**. The second `catch` is ignored.  
+
+---
+
+**14. What happens if a broader exception is caught before a specific one?**  
+
+```java
+public class BroadCatchExample {
+    public static void main(String[] args) {
+        try {
+            int x = 10 / 0;
+        } catch (Exception e) {  // Broader exception
+            System.out.println("Caught Exception");
+        } catch (ArithmeticException e) { // Unreachable code
+            System.out.println("Caught ArithmeticException");
+        }
+    }
+}
+```
+
+**Compilation Error:**  
+```
+Exception 'ArithmeticException' has already been caught
+```
+
+**Explanation:**  
+- A **broader exception should always be caught after** specific exceptions.  
+
+---
+
+**15. How do checked and unchecked exceptions differ?**  
+
+```java
+import java.io.*;
+
+public class CheckedUncheckedExample {
+    public static void main(String[] args) {
+        // Checked Exception (must be handled)
+        try {
+            FileReader fr = new FileReader("file.txt"); 
+        } catch (FileNotFoundException e) {
+            System.out.println("Checked Exception caught");
+        }
+
+        // Unchecked Exception (no need to handle)
+        int x = 10 / 0; // ArithmeticException
+    }
+}
+```
+
+**Output:**  
+```
+Checked Exception caught
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+```
+
+**Explanation:**  
+- **Checked exceptions (e.g., `IOException`) must be handled**.  
+- **Unchecked exceptions (e.g., `ArithmeticException`) occur at runtime**.  
+
+---
+
+**16. Can we catch an `Error` like `StackOverflowError`?**  
+
+```java
+public class CatchErrorExample {
+    public static void main(String[] args) {
+        try {
+            recursiveMethod(1);
+        } catch (StackOverflowError e) {
+            System.out.println("StackOverflowError caught!");
+        }
+    }
+
+    static void recursiveMethod(int n) {
+        recursiveMethod(n + 1); // Infinite recursion
+    }
+}
+```
+
+**Output:**  
+```
+StackOverflowError caught!
+```
+
+**Explanation:**  
+- Errors like `StackOverflowError` **can be caught**, but handling them is not recommended.  
+
+---
+
+**17. What happens if a `finally` block modifies a returned variable?**  
+
+```java
+public class FinallyModifyReturn {
+    public static int test() {
+        int x = 10;
+        try {
+            return x;
+        } finally {
+            x = 20; // Does not affect returned value
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(test());
+    }
+}
+```
+
+**Output:**  
+```
+10
+```
+
+**Explanation:**  
+- The **return value is determined before** `finally` executes.  
+
+---
+
+**18. Can we handle exceptions in `static` blocks?**  
+
+```java
+public class StaticBlockException {
+    static {
+        try {
+            int x = 10 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("Exception handled in static block");
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Main method executed");
+    }
+}
+```
+
+**Output:**  
+```
+Exception handled in static block  
+Main method executed
+```
+
+**Explanation:**  
+- `static` blocks **can have exception handling**.  
+
+---
+
+**19. How does exception chaining work?**  
+
+```java
+public class ChainedExceptionExample {
+    public static void main(String[] args) {
+        try {
+            throw new RuntimeException("Exception 1", new Exception("Cause Exception"));
+        } catch (RuntimeException e) {
+            System.out.println("Caught: " + e.getMessage());
+            System.out.println("Caused by: " + e.getCause());
+        }
+    }
+}
+```
+
+**Output:**  
+```
+Caught: Exception 1
+Caused by: java.lang.Exception: Cause Exception
+```
+
+**Explanation:**  
+- Exception chaining allows attaching a **cause exception** to a new exception.  
+
+---
+
+**20. What happens if a method with `throws` is called but not handled?**  
+
+```java
+public class ThrowsExample {
+    static void test() throws Exception {
+        throw new Exception("Exception thrown");
+    }
+
+    public static void main(String[] args) {
+        test(); // Must be handled
+    }
+}
+```
+
+**Compilation Error:**  
+```
+Unhandled exception: java.lang.Exception
+```
+
+**Explanation:**  
+- If a method **declares `throws`**, it must be **handled by the caller**.  
+
+---
+
+**21. Can we throw an exception in a constructor?**  
+
+```java
+public class ConstructorExceptionExample {
+    ConstructorExceptionExample() throws Exception {
+        throw new Exception("Constructor exception");
+    }
+
+    public static void main(String[] args) {
+        try {
+            ConstructorExceptionExample obj = new ConstructorExceptionExample();
+        } catch (Exception e) {
+            System.out.println("Caught exception: " + e.getMessage());
+        }
+    }
+}
+```
+
+**Output:**  
+```
+Caught exception: Constructor exception
+```
+
+**Explanation:**  
+- Exceptions can be **thrown from constructors** and must be handled.  
+
+---
+
+**22. What happens when `return` is inside `catch`?**  
+
+```java
+public class CatchWithReturn {
+    public static int test() {
+        try {
+            return 10;
+        } catch (Exception e) {
+            return 20;
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(test());
+    }
+}
+```
+
+**Output:**  
+```
+10
+```
+
+**Explanation:**  
+- The `try` block executes first, and `catch` is ignored unless an exception occurs.  
+
 ---
 ## Collections
 **1. What will be the output of this tricky HashMap code?**
