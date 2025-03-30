@@ -1885,3 +1885,224 @@ true
 - `a` and `b` are outside this range, so separate objects are created.
 
 ---
+## Arrays in Java**  
+
+---
+
+### **Beginner Level (Basic Array Concepts)**  
+
+**1. Can we change the size of an array once it is declared?**  
+
+```java
+public class ResizeArrayExample {
+    public static void main(String[] args) {
+        int[] arr = new int[5];
+        arr = new int[10]; // New array assigned
+        System.out.println("New array size: " + arr.length);
+    }
+}
+```
+
+**Output:**  
+```
+New array size: 10
+```
+
+**Explanation:**  
+- Array size **cannot be changed** after declaration, but we can **reassign a new array**.  
+
+---
+
+**2. What happens when we access an index that does not exist?**  
+
+```java
+public class ArrayIndexExample {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3};
+        System.out.println(arr[5]); // Out of bounds
+    }
+}
+```
+
+**Output:**  
+```
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: 5
+```
+
+**Explanation:**  
+- Accessing an **invalid index** throws `ArrayIndexOutOfBoundsException`.  
+
+---
+
+**3. Can an array hold `null` values?**  
+
+```java
+public class NullArrayExample {
+    public static void main(String[] args) {
+        String[] arr = new String[5]; // Array of Strings
+        System.out.println(arr[0]); // Prints null
+    }
+}
+```
+
+**Output:**  
+```
+null
+```
+
+**Explanation:**  
+- **Reference type arrays** are initialized with `null` values.  
+
+---
+
+**4. Can we store different data types in a single array?**  
+
+```java
+public class MixedArrayExample {
+    public static void main(String[] args) {
+        Object[] arr = {1, "Hello", 3.5}; // Works using Object
+        System.out.println(arr[1]);
+    }
+}
+```
+
+**Output:**  
+```
+Hello
+```
+
+**Explanation:**  
+- Using `Object[]`, different types can be stored in a **single array**.  
+
+---
+
+**5. How do we initialize a 2D array in Java?**  
+
+```java
+public class TwoDArrayExample {
+    public static void main(String[] args) {
+        int[][] arr = { {1, 2}, {3, 4} };
+        System.out.println(arr[1][1]); // Access element
+    }
+}
+```
+
+**Output:**  
+```
+4
+```
+
+**Explanation:**  
+- A **2D array** is an **array of arrays**.  
+
+---
+
+**6. What is the default value of an `int` array?**  
+
+```java
+public class DefaultArrayValue {
+    public static void main(String[] args) {
+        int[] arr = new int[5]; // Default initialized
+        System.out.println(arr[0]); // Prints 0
+    }
+}
+```
+
+**Output:**  
+```
+0
+```
+
+**Explanation:**  
+- Arrays of **primitive types** are initialized with **default values** (`0` for `int`).  
+
+---
+
+**7. Can an array be empty?**  
+
+```java
+public class EmptyArrayExample {
+    public static void main(String[] args) {
+        int[] arr = new int[0];
+        System.out.println(arr.length); // Prints 0
+    }
+}
+```
+
+**Output:**  
+```
+0
+```
+
+**Explanation:**  
+- An array can be declared with **zero length**, but it **cannot be `null` unless explicitly assigned**.  
+
+---
+
+**8. What happens if an array is assigned `null`?**  
+
+```java
+public class NullArrayAssignment {
+    public static void main(String[] args) {
+        int[] arr = null;
+        System.out.println(arr.length); // Throws NullPointerException
+    }
+}
+```
+
+**Output:**  
+```
+Exception in thread "main" java.lang.NullPointerException
+```
+
+**Explanation:**  
+- If an array is assigned `null`, accessing its properties results in a **NullPointerException**.  
+
+---
+### **Intermediate Level (Operations and Memory Management)**  
+
+**9. How do we copy an array in Java?**  
+
+```java
+import java.util.Arrays;
+
+public class ArrayCopyExample {
+    public static void main(String[] args) {
+        int[] arr1 = {1, 2, 3};
+        int[] arr2 = Arrays.copyOf(arr1, arr1.length); // Copy array
+        System.out.println(Arrays.toString(arr2));
+    }
+}
+```
+
+**Output:**  
+```
+[1, 2, 3]
+```
+
+**Explanation:**  
+- `Arrays.copyOf()` is used to **copy** an array.  
+
+---
+
+**10. How do we initialize a jagged array in Java?**  
+
+```java
+public class JaggedArrayExample {
+    public static void main(String[] args) {
+        int[][] arr = new int[2][];
+        arr[0] = new int[]{1, 2, 3};
+        arr[1] = new int[]{4, 5};
+        System.out.println(arr[1][1]); // Prints 5
+    }
+}
+```
+
+**Output:**  
+```
+5
+```
+
+**Explanation:**  
+- **Jagged arrays** allow each row to have a different number of columns.  
+
