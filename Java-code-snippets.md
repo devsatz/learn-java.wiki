@@ -1,8 +1,9 @@
+
 # Tricky Java Questions with Solutions
 
-# **Inheritance & Polymorphism in Java**
+## Inheritance & Polymorphism  
 
-## **1. What will be the output of method overriding with instance and static methods?**
+**1. What will be the output of method overriding with instance and static methods?**  
 
 ```java
 class Parent {
@@ -35,19 +36,19 @@ public class MethodHidingExample {
 }
 ```
 
-### **Output:**
+**Output:**  
 ```
 Instance Method in Child
 Static Method in Parent
 ```
 
-### **Explanation:**
-- **Instance methods follow runtime polymorphism**, so the method from `Child` class is called.
-- **Static methods are not overridden** but hidden. They are resolved at **compile time** based on the reference type.
+**Explanation:**  
+- **Instance methods follow runtime polymorphism**, so the method from `Child` class is called.  
+- **Static methods are not overridden** but hidden. They are resolved at **compile time** based on the reference type.  
 
 ---
 
-## **2. What happens when a child class constructor calls a parent constructor explicitly?**
+**2. What happens when a child class constructor calls a parent constructor explicitly?**  
 
 ```java
 class Parent {
@@ -70,19 +71,19 @@ public class ConstructorExample {
 }
 ```
 
-### **Output:**
+**Output:**  
 ```
 Parent Constructor: 10
 Child Constructor
 ```
 
-### **Explanation:**
-- A **child class constructor must call** the **parent class constructor**.
-- If the parent class has **parameterized constructors**, we must explicitly call `super(arguments)`.
+**Explanation:**  
+- A **child class constructor must call** the **parent class constructor**.  
+- If the parent class has **parameterized constructors**, we must explicitly call `super(arguments)`.  
 
 ---
 
-## **3. Can we override a private method in Java?**
+**3. Can we override a private method in Java?**  
 
 ```java
 class Parent {
@@ -105,13 +106,13 @@ public class PrivateMethodExample {
 }
 ```
 
-### **Explanation:**
-- **Private methods are not inherited**, so overriding is **not possible**.
-- The `display()` method in `Child` is a completely **new method**, not an overridden method.
+**Explanation:**  
+- **Private methods are not inherited**, so overriding is **not possible**.  
+- The `display()` method in `Child` is a completely **new method**, not an overridden method.  
 
 ---
 
-## **4. What happens if a method in a child class has a different return type? (Covariant Return Types)**
+**4. What happens if a method in a child class has a different return type? (Covariant Return Types)**  
 
 ```java
 class Parent {
@@ -135,17 +136,17 @@ public class CovariantExample {
 }
 ```
 
-### **Output:**
+**Output:**  
 ```
 Child
 ```
 
-### **Explanation:**
-- **Covariant return types** allow the overriding method to return a **subtype** of the return type in the parent class.
+**Explanation:**  
+- **Covariant return types** allow the overriding method to return a **subtype** of the return type in the parent class.  
 
 ---
 
-## **5. What happens when a child class does not override an abstract method?**
+**5. What happens when a child class does not override an abstract method?**  
 
 ```java
 abstract class Parent {
@@ -163,13 +164,13 @@ public class AbstractExample {
 }
 ```
 
-### **Explanation:**
-- If `Child` does not override the **abstract method**, then it also becomes an **abstract class**.
-- **If we try to instantiate Child, it will cause a compile-time error.**
+**Explanation:**  
+- If `Child` does not override the **abstract method**, then it also becomes an **abstract class**.  
+- **If we try to instantiate Child, it will cause a compile-time error.**  
 
 ---
 
-## **6. Can a constructor be overridden in Java?**
+**6. Can a constructor be overridden in Java?**  
 
 ```java
 class Parent {
@@ -191,19 +192,19 @@ public class ConstructorOverridingExample {
 }
 ```
 
-### **Output:**
+**Output:**  
 ```
 Parent Constructor
 Child Constructor
 ```
 
-### **Explanation:**
-- **Constructors cannot be overridden** because they are not inherited.
-- **Constructors of parent classes are always called first** when creating an object of a child class.
+**Explanation:**  
+- **Constructors cannot be overridden** because they are not inherited.  
+- **Constructors of parent classes are always called first** when creating an object of a child class.  
 
 ---
 
-## **7. What happens if a parent and child class have the same method but different exceptions?**
+**7. What happens if a parent and child class have the same method but different exceptions?**  
 
 ```java
 class Parent {
@@ -227,18 +228,18 @@ public class ExceptionExample {
 }
 ```
 
-### **Output:**
+**Output:**  
 ```
 Child method
 ```
 
-### **Explanation:**
-- A child class can **only throw the same or a subclass of the exception** thrown by the parent method.
-- **Checked exceptions must match, but unchecked exceptions are allowed to change.**
+**Explanation:**  
+- A child class can **only throw the same or a subclass of the exception** thrown by the parent method.  
+- **Checked exceptions must match, but unchecked exceptions are allowed to change.**  
 
 ---
 
-## **8. What happens when we call `super()` inside a method (not constructor)?**
+**8. What happens when we call `super()` inside a method (not constructor)?**  
 
 ```java
 class Parent {
@@ -262,18 +263,18 @@ public class SuperMethodExample {
 }
 ```
 
-### **Output:**
+**Output:**  
 ```
 Parent method
 Child method
 ```
 
-### **Explanation:**
-- `super.display();` **explicitly calls the parent class method** before executing the child class method.
+**Explanation:**  
+- `super.display();` **explicitly calls the parent class method** before executing the child class method.  
 
 ---
 
-## **9. What happens when a method has the same name in both an interface and a class?**
+**9. What happens when a method has the same name in both an interface and a class?**  
 
 ```java
 interface A {
@@ -300,18 +301,18 @@ public class DiamondProblemExample {
 }
 ```
 
-### **Output:**
+**Output:**  
 ```
 Class B
 ```
 
-### **Explanation:**
-- **Class wins over an interface** if there’s a conflict in method resolution.
-- **Class `C` inherits `show()` from `B`**, so the interface method is ignored.
+**Explanation:**  
+- **Class wins over an interface** if there’s a conflict in method resolution.  
+- **Class `C` inherits `show()` from `B`**, so the interface method is ignored.  
 
 ---
 
-## **10. What is the output when a parent class reference holds a child object but calls its own method?**
+**10. What is the output when a parent class reference holds a child object but calls its own method?**  
 
 ```java
 class Parent {
@@ -339,34 +340,96 @@ public class ReferenceExample {
 }
 ```
 
-### **Output:**
+**Output:**  
 ```
 Child method
 ```
 
-### **Explanation:**
-- **Dynamic method dispatch (runtime polymorphism) calls the overridden method of the child.**
-- **Parent reference cannot access child-specific methods.**
+**Explanation:**  
+- **Dynamic method dispatch (runtime polymorphism) calls the overridden method of the child.**  
+- **Parent reference cannot access child-specific methods.**  
 
 ---
 
 ## Multithreading
-**1. What will be the output of this tricky multi-threading code?**
+
+**1. What happens when we call `start()` twice on the same thread?**  
 
 ```java
-class Test extends Thread {
+class MyThread extends Thread {
     public void run() {
-        for (int i = 0; i < 3; i++) {
-            System.out.print(Thread.currentThread().getName() + " ");
-        }
+        System.out.println("Thread is running...");
     }
+}
 
+public class StartTwiceExample {
     public static void main(String[] args) {
-        Test t1 = new Test();
-        Test t2 = new Test();
+        MyThread t = new MyThread();
+        t.start();
+        t.start();  // IllegalThreadStateException
+    }
+}
+```
 
-        t1.run(); 
-        t2.run(); 
+**Output:**  
+```
+Thread is running...
+Exception in thread "main" java.lang.IllegalThreadStateException
+```
+
+**Explanation:**  
+- Calling `start()` on a thread that has already started **throws `IllegalThreadStateException`** because a thread can only be started **once**.  
+
+---
+
+**2. What happens if we override `run()` but do not call `start()`?**  
+
+```java
+class MyThread extends Thread {
+    public void run() {
+        System.out.println("Thread is running...");
+    }
+}
+
+public class RunWithoutStartExample {
+    public static void main(String[] args) {
+        MyThread t = new MyThread();
+        t.run(); // Calls run() as a normal method, not a separate thread
+    }
+}
+```
+
+**Output:**  
+```
+Thread is running...
+```
+
+**Explanation:**  
+- Calling `run()` directly **does not create a new thread**, it simply runs the method in the current thread.  
+
+---
+
+**3. What happens when we call `sleep()` inside `synchronized` method?**  
+
+```java
+class MyThread extends Thread {
+    public synchronized void run() {
+        System.out.println(Thread.currentThread().getName() + " is executing...");
+        try {
+            Thread.sleep(2000);  // Thread goes to sleep but does not release the lock
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        System.out.println(Thread.currentThread().getName() + " finished execution.");
+    }
+}
+
+public class SleepInSynchronizedExample {
+    public static void main(String[] args) {
+        MyThread t = new MyThread();
+        
+        Thread t1 = new Thread(t, "Thread-1");
+        Thread t2 = new Thread(t, "Thread-2");
 
         t1.start();
         t2.start();
@@ -374,14 +437,265 @@ class Test extends Thread {
 }
 ```
 
-**Possible Output:**
+**Output:**  
 ```
-main main main main main main Thread-0 Thread-0 Thread-0 Thread-1 Thread-1 Thread-1
+Thread-1 is executing...
+(Thread-1 sleeps for 2 seconds)
+Thread-1 finished execution.
+Thread-2 is executing...
+(Thread-2 sleeps for 2 seconds)
+Thread-2 finished execution.
 ```
 
-**Explanation:**
-- `t1.run();` and `t2.run();` are normal method calls, so they execute in the `main` thread.
-- `t1.start();` and `t2.start();` start new threads.
+**Explanation:**  
+- `sleep()` **does not release the lock**, so `Thread-2` has to wait until `Thread-1` completes.  
+- The execution is **sequential, not parallel**, because of synchronization.  
+
+---
+
+**4. Can we override `start()` method?**  
+
+```java
+class MyThread extends Thread {
+    public void start() {
+        System.out.println("Start method overridden.");
+    }
+
+    public void run() {
+        System.out.println("Thread is running...");
+    }
+}
+
+public class OverrideStartExample {
+    public static void main(String[] args) {
+        MyThread t = new MyThread();
+        t.start();  // Overridden start() is called, not the original Thread start()
+    }
+}
+```
+
+**Output:**  
+```
+Start method overridden.
+```
+
+**Explanation:**  
+- If we override `start()`, the JVM **will not invoke `run()` on a new thread**, it will just execute the overridden `start()` as a normal method.  
+
+---
+
+**5. Can a thread execute two different tasks at the same time?**  
+
+```java
+class Task1 extends Thread {
+    public void run() {
+        System.out.println("Task 1 running...");
+    }
+}
+
+class Task2 extends Thread {
+    public void run() {
+        System.out.println("Task 2 running...");
+    }
+}
+
+public class MultipleTasksExample {
+    public static void main(String[] args) {
+        Task1 t1 = new Task1();
+        Task2 t2 = new Task2();
+
+        t1.start();
+        t2.start();
+    }
+}
+```
+
+**Output:**  
+```
+Task 1 running...
+Task 2 running...
+```
+
+**Explanation:**  
+- A single thread **cannot run multiple tasks at the same time**, but multiple threads can run different tasks concurrently.  
+
+---
+
+**6. What happens when a thread calls `wait()` on an object?**  
+
+```java
+class MyThread extends Thread {
+    public void run() {
+        synchronized (this) {
+            try {
+                System.out.println(Thread.currentThread().getName() + " waiting...");
+                wait();
+                System.out.println(Thread.currentThread().getName() + " resumed...");
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
+public class WaitExample {
+    public static void main(String[] args) throws InterruptedException {
+        MyThread t = new MyThread();
+        t.start();
+
+        Thread.sleep(2000); // Let the thread start and call wait()
+        synchronized (t) {
+            t.notify();  // Resumes the waiting thread
+        }
+    }
+}
+```
+
+**Output:**  
+```
+Thread-0 waiting...
+(Thread-0 waits)
+Thread-0 resumed...
+```
+
+**Explanation:**  
+- `wait()` makes the thread **wait indefinitely** until another thread calls `notify()`.  
+
+---
+
+**7. What happens when we call `notify()` without `wait()`?**  
+
+```java
+class NotifyWithoutWait {
+    public static void main(String[] args) {
+        synchronized (NotifyWithoutWait.class) {
+            NotifyWithoutWait.class.notify(); // Throws IllegalMonitorStateException
+        }
+    }
+}
+```
+
+**Output:**  
+```
+Exception in thread "main" java.lang.IllegalMonitorStateException
+```
+
+**Explanation:**  
+- `notify()` must be called inside a synchronized block where `wait()` was already used.  
+- Calling `notify()` without `wait()` **throws `IllegalMonitorStateException`**.  
+
+---
+
+**8. Can two threads access a synchronized method at the same time?**  
+
+```java
+class SharedResource {
+    synchronized void display() {
+        System.out.println(Thread.currentThread().getName() + " is executing...");
+        try { Thread.sleep(1000); } catch (InterruptedException e) {}
+        System.out.println(Thread.currentThread().getName() + " finished execution.");
+    }
+}
+
+public class SynchronizedMethodExample {
+    public static void main(String[] args) {
+        SharedResource obj = new SharedResource();
+
+        Thread t1 = new Thread(() -> obj.display(), "Thread-1");
+        Thread t2 = new Thread(() -> obj.display(), "Thread-2");
+
+        t1.start();
+        t2.start();
+    }
+}
+```
+
+**Output:**  
+```
+Thread-1 is executing...
+(Thread-1 sleeps for 1 second)
+Thread-1 finished execution.
+Thread-2 is executing...
+(Thread-2 sleeps for 1 second)
+Thread-2 finished execution.
+```
+
+**Explanation:**  
+- Only **one thread can access a synchronized method** at a time because it locks the object.  
+
+---
+
+**9. What is the effect of using `volatile` on a variable?**  
+
+```java
+class VolatileExample extends Thread {
+    private volatile boolean running = true;
+
+    public void run() {
+        while (running) {
+            System.out.println("Thread is running...");
+            try { Thread.sleep(500); } catch (InterruptedException e) {}
+        }
+        System.out.println("Thread stopped.");
+    }
+
+    public void stopThread() {
+        running = false;
+    }
+}
+
+public class VolatileTest {
+    public static void main(String[] args) throws InterruptedException {
+        VolatileExample t = new VolatileExample();
+        t.start();
+
+        Thread.sleep(2000);
+        t.stopThread();  // Stops the thread
+    }
+}
+```
+
+**Output:**  
+```
+Thread is running...
+(Thread prints multiple times)
+Thread stopped.
+```
+
+**Explanation:**  
+- The `volatile` keyword ensures **changes to `running` are immediately visible** to all threads.  
+
+---
+
+**10. What happens if we don't handle `InterruptedException` in a sleeping thread?**  
+
+```java
+class MyThread extends Thread {
+    public void run() {
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            System.out.println("Thread was interrupted!");
+        }
+    }
+}
+
+public class InterruptedExample {
+    public static void main(String[] args) {
+        MyThread t = new MyThread();
+        t.start();
+        t.interrupt();
+    }
+}
+```
+
+**Output:**  
+```
+Thread was interrupted!
+```
+
+**Explanation:**  
+- When a sleeping thread is **interrupted**, `InterruptedException` is thrown, stopping the sleep.  
 
 ---
 
