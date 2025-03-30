@@ -4,6 +4,7 @@
 
 ## Java basics to advanced
 - Java Basics
+- [Java Strings](https://github.com/devsatz/learn-java/wiki/Java-Strings)
 - [Object-Oriented Programming (OOP) in Java](https://github.com/devsatz/learn-java/wiki/OOP-in-Java)
 - [Java Collections Framework](https://github.com/devsatz/learn-java/wiki/Collections-in-Java)
 - [Exception Handling](https://github.com/devsatz/learn-java/wiki/Exceptions-in-Java)
