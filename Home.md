@@ -10,7 +10,7 @@ Welcome to the learn-java wiki!
 - Java Multithreading and Concurrency
 - Java I/O and File Handling
 - Java Functional Programming
-- Java 8: Streams, Lambdas, Optional, Default Methods
+- [Java 8: Streams, Lambdas, Optional, Default Methods](https://github.com/devsatz/learn-java/wiki/Java-8-features)
 - Java 9: Modules, JShell, Factory Methods for Collections
 - Java 10: Local Variable Type Inference (var)
 - Java 11: String Methods, HTTP Client API
