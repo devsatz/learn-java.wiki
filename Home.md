@@ -35,7 +35,8 @@
 - [Interface Segregation Principle](https://github.com/devsatz/learn-java/wiki/Solid-principles#4-interface-segregation-principle-isp)
 - [Dependency Inversion Principle](https://github.com/devsatz/learn-java/wiki/Solid-principles#dependency-inversion-principle-dip)
 
-## [Java code snippets with solutions](https://github.com/devsatz/learn-java/wiki/Java-code-snippets)
+## Java code snippets with solutions
+- [Inheritance and polymorphism](https://github.com/devsatz/learn-java/wiki/Java-code-snippets)
 
 ---
 
