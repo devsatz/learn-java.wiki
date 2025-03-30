@@ -1,4 +1,3 @@
-# Fundamentals of Java
 
 ## Exceptions in Java
 
