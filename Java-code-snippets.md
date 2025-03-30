@@ -324,8 +324,10 @@ public class EqualsCase {
 }
 ```
 **Output:**
+```
 false
 true
+```
 **Explanation:**
 * `equals()` performs a case-sensitive comparison, while `equalsIgnoreCase()` ignores case.
 
