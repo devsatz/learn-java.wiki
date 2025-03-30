@@ -119,7 +119,7 @@ Welcome to the learn-java wiki!
 - Best Practices for Writing Efficient Java Code
 - Java Coding Challenges
 
-## 18. [Java code snippets with solutions]
+## 18. [Java code snippets with solutions](https://github.com/devsatz/learn-java/wiki/Java-code-snippets)
 
 ---
 
