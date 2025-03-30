@@ -84,7 +84,7 @@ main main main main main main Thread-0 Thread-0 Thread-0 Thread-1 Thread-1 Threa
 ---
 
 ## String, String builder and String buffer
-**1. What will be the output of this tricky StringBuilder code?**
+**1. What will be the output of this StringBuilder code?**
 
 ```java
 public class Test {
@@ -105,7 +105,7 @@ false
 **Explanation:**
 - `StringBuilder` does not override `equals()`, so it uses the default `Object.equals()`, which checks **reference equality**, not content.
 
-**2. What will be the output of this tricky String code?**
+**2. What will be the output of this code?**
 
 ```java
 public class Test {
@@ -133,7 +133,7 @@ true
 - `s1 == s3` is `true` because both refer to the same string literal in the string pool.
 - `.equals()` compares the values, which are the same.
 
-**3. What will be the output of this tricky substring code?**
+**3. What will be the output of this substring code?**
 
 ```java
 public class Test {
@@ -152,6 +152,116 @@ cd
 
 **Explanation:**
 - `substring(2,4)` extracts characters from index 2 to 3 (`'c'` and `'d'`).
+
+**4. String Interning and Equality**
+
+```java
+public class StringIntern {
+    public static void main(String[] args) {
+        String s1 = "hello";
+        String s2 = new String("hello");
+        String s3 = s2.intern();
+        System.out.println(s1 == s2);
+        System.out.println(s1 == s3);
+    }
+}
+```
+**Output:**
+```
+false
+true
+```
+**Explanation:**
+* s1 is a string literal, so it's placed in the string pool.
+* s2 is created using new String(), so it's a new object on the heap, not the string pool. s1 == s2 is false.
+* s3 is assigned the result of s2.intern(). intern() checks if a string equal to s2 exists in the string pool. If it does, it returns the reference from the pool; otherwise, it adds s2 to the pool and returns the reference. Therefore, s3 points to the same object as s1, making s1 == s3 true.
+
+**5. String Concatenation and Performance**
+```java
+public class StringConcat {
+    public static void main(String[] args) {
+        String result = "";
+        for (int i = 0; i < 10000; i++) {
+            result += "a";
+        }
+        System.out.println(result.length());
+    }
+}
+```
+**Output:**
+```
+10000
+```
+**Explanation:**
+* While the output is correct, this code is extremely inefficient. Each `+=` operation creates a new `String` object. Using `StringBuilder` or `StringBuffer` would be significantly faster for repeated string concatenation.
+
+**6. Substring and Original String**
+```java
+public class SubstringTest {
+    public static void main(String[] args) {
+        String str = "abcdef";
+        String sub = str.substring(2, 4);
+        str = str + "ghi";
+        System.out.println(sub);
+    }
+}
+```
+**Output:**
+```
+cd
+```
+**Explanation:**
+* `substring()` creates a new `String` object. Modifying `str` later doesn't affect the `sub` string. String objects are immutable.
+
+**7. String Split and Regular Expressions**
+```java
+public class StringSplit {
+    public static void main(String[] args) {
+        String str = "a.b.c.d";
+        String[] parts = str.split(".");
+        System.out.println(parts.length);
+    }
+}
+```
+**Output:**
+```
+0
+```
+**Explanation:**
+* `split()` takes a regular expression. The dot (`.`) in regex matches any character. To split on a literal dot, you need to escape it: `str.split("\\.")`. Without escaping, the entire string is interpreted as a single match, resulting in an empty array.
+
+**8. String Replace and Regex**
+```java
+public class StringReplace {
+    public static void main(String[] args) {
+        String str = "abc$def$ghi";
+        String result = str.replaceAll("$", "X");
+        System.out.println(result);
+    }
+}
+```
+**Output:**
+```
+XabcXdefXghiX
+```
+**Explanation:**
+* In regex, `$` matches the end of the string. `replaceAll()` inserts "X" at every position where the end of the string is found, which includes the beginning, between characters, and the actual end.
+
+**9. String Format and Null Arguments**
+```java
+public class StringFormat {
+    public static void main(String[] args) {
+        String str = String.format("Value: %s", null);
+        System.out.println(str);
+    }
+}
+```
+**Output:**
+```
+Value: null
+```
+**Explanation:**
+* `String.format()` handles `null` arguments gracefully by converting them to the string "null".
 ---
 
 ## Exception handling
