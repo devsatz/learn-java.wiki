@@ -1,0 +1,347 @@
+# Tricky Java Questions with Solutions
+
+## Inheritance and polymorphism
+**1. What will be the output of the below code?**
+
+```java
+class A {
+    int i = 10;
+
+    public A() {
+        System.out.println("A Constructor: i = " + i);
+        print();
+        i = 20;
+    }
+
+    void print() {
+        System.out.println("A print: i = " + i);
+    }
+}
+
+class B extends A {
+    int i = 30;
+
+    public B() {
+        System.out.println("B Constructor: i = " + i);
+    }
+
+    void print() {
+        System.out.println("B print: i = " + i);
+    }
+
+    public static void main(String[] args) {
+        A obj = new B();
+    }
+}
+```
+
+### **Output:**
+```
+A Constructor: i = 10
+B print: i = 0
+B Constructor: i = 30
+```
+
+### **Explanation:**
+- The constructor of `A` calls `print()`, but since `B` overrides `print()`, it executes `B`'s version.
+- At this point, `B`'s field `i` is not initialized yet, so it prints `0`.
+
+---
+
+## Multithreading
+**1. What will be the output of this tricky multi-threading code?**
+
+```java
+class Test extends Thread {
+    public void run() {
+        for (int i = 0; i < 3; i++) {
+            System.out.print(Thread.currentThread().getName() + " ");
+        }
+    }
+
+    public static void main(String[] args) {
+        Test t1 = new Test();
+        Test t2 = new Test();
+
+        t1.run(); 
+        t2.run(); 
+
+        t1.start();
+        t2.start();
+    }
+}
+```
+
+### **Possible Output:**
+```
+main main main main main main Thread-0 Thread-0 Thread-0 Thread-1 Thread-1 Thread-1
+```
+
+### **Explanation:**
+- `t1.run();` and `t2.run();` are normal method calls, so they execute in the `main` thread.
+- `t1.start();` and `t2.start();` start new threads.
+
+---
+
+## String, String builder and String buffer
+**1. What will be the output of this tricky StringBuilder code?**
+
+```java
+public class Test {
+    public static void main(String[] args) {
+        StringBuilder sb1 = new StringBuilder("Hello");
+        StringBuilder sb2 = new StringBuilder("Hello");
+
+        System.out.println(sb1.equals(sb2));
+    }
+}
+```
+
+### **Output:**
+```
+false
+```
+
+### **Explanation:**
+- `StringBuilder` does not override `equals()`, so it uses the default `Object.equals()`, which checks **reference equality**, not content.
+
+---
+
+## Exception handling
+**1. What will be the output of this tricky try-catch-finally code?**
+
+```java
+public class Test {
+    public static void main(String[] args) {
+        System.out.println(testMethod());
+    }
+
+    static int testMethod() {
+        try {
+            return 1;
+        } catch (Exception e) {
+            return 2;
+        } finally {
+            return 3;
+        }
+    }
+}
+```
+
+### **Output:**
+```
+3
+```
+
+### **Explanation:**
+- **`finally` block always executes** and overrides the return value.
+---
+## Collections
+**1. What will be the output of this tricky HashMap code?**
+
+```java
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>();
+        map.put(null, 10);
+        map.put(null, 20);
+
+        System.out.println(map.get(null));
+    }
+}
+```
+
+### **Output:**
+```
+20
+```
+
+### **Explanation:**
+- `HashMap` allows **one null key**, so the second `put(null, 20)` overwrites the first.
+
+**2. What will be the output of this tricky LinkedHashMap code?**
+
+```java
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<Integer, String> map = new LinkedHashMap<>();
+        map.put(3, "Three");
+        map.put(1, "One");
+        map.put(2, "Two");
+        
+        for (Map.Entry<Integer, String> entry : map.entrySet()) {
+            System.out.print(entry.getValue() + " ");
+        }
+    }
+}
+```
+
+### **Output:**
+```
+Three One Two
+```
+
+### **Explanation:**
+- `LinkedHashMap` maintains insertion order, so elements are retrieved in the order they were inserted.
+
+**3. What will be the output of this tricky TreeSet code?**
+
+```java
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Set<String> set = new TreeSet<>();
+        set.add("banana");
+        set.add("apple");
+        set.add("orange");
+        set.add("banana");
+
+        System.out.println(set);
+    }
+}
+```
+
+### **Output:**
+```
+[apple, banana, orange]
+```
+
+### **Explanation:**
+- `TreeSet` stores elements in **sorted order** and does not allow duplicates.
+
+**4. What will be the output of this tricky PriorityQueue code?**
+
+```java
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Queue<Integer> pq = new PriorityQueue<>();
+        pq.add(10);
+        pq.add(5);
+        pq.add(20);
+
+        while (!pq.isEmpty()) {
+            System.out.print(pq.poll() + " ");
+        }
+    }
+}
+```
+
+### **Output:**
+```
+5 10 20
+```
+
+### **Explanation:**
+- `PriorityQueue` maintains a **min-heap** by default, so the smallest element is removed first.
+
+**5. What will be the output of this tricky HashMap iteration code?**
+
+```java
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>();
+        map.put("A", 1);
+        map.put("B", 2);
+        map.put("C", 3);
+
+        for (String key : map.keySet()) {
+            map.put("D", 4); // Modifying during iteration
+        }
+    }
+}
+```
+
+### **Output:**
+```
+Exception in thread "main" java.util.ConcurrentModificationException
+```
+
+### **Explanation:**
+- Modifying a `HashMap` while iterating using `keySet()` leads to `ConcurrentModificationException`.
+
+**6. What will be the output of this tricky List sorting code?**
+
+```java
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        List<String> list = Arrays.asList("apple", "Banana", "cherry");
+        Collections.sort(list);
+        System.out.println(list);
+    }
+}
+```
+
+### **Output:**
+```
+[Banana, apple, cherry]
+```
+
+### **Explanation:**
+- Sorting is case-sensitive, and uppercase letters come before lowercase letters in ASCII.
+
+**7. What will be the output of this tricky Vector code?**
+
+```java
+import java.util.*;
+
+public class Test {
+    public static void main(String[] args) {
+        Vector<Integer> vector = new Vector<>();
+        vector.add(1);
+        vector.add(2);
+        vector.add(3);
+        
+        for (Integer i : vector) {
+            vector.add(4); // Modifying during iteration
+        }
+    }
+}
+```
+
+### **Output:**
+```
+Exception in thread "main" java.util.ConcurrentModificationException
+```
+
+### **Explanation:**
+- Even though `Vector` is synchronized, modifying it during iteration leads to `ConcurrentModificationException`.
+
+---
+## Other topics
+
+## 1. What will be the output of the below code?
+
+```java
+public class Test {
+    public static void main(String[] args) {
+        Integer a = 128, b = 128;
+        Integer c = 127, d = 127;
+
+        System.out.println(a == b);
+        System.out.println(c == d);
+    }
+}
+```
+
+### **Output:**
+```
+false
+true
+```
+
+### **Explanation:**
+- Java caches integers between `-128` and `127`. So `c` and `d` refer to the same object.
+- `a` and `b` are outside this range, so separate objects are created.
+
+---
