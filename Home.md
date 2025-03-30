@@ -5,7 +5,7 @@ Welcome to the learn-java wiki!
 ## Java coding
 - Java Basics
 - [Object-Oriented Programming (OOP) in Java](https://github.com/devsatz/learn-java/wiki/OOP-in-Java)
-- Java Collections Framework
+- [Java Collections Framework](https://github.com/devsatz/learn-java/wiki/Collections-in-Java)
 - [Exception Handling](https://github.com/devsatz/learn-java/wiki/Exceptions-in-Java)
 - Java Multithreading and Concurrency
 - Java I/O and File Handling
