@@ -1,6 +1,3 @@
-Here’s a **comprehensive guide** on **String Methods in Java** with explanations and **code examples** in markdown format.  
-
----
 
 # **Java String Methods**  
 
