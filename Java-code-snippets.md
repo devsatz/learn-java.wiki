@@ -262,6 +262,234 @@ Value: null
 ```
 **Explanation:**
 * `String.format()` handles `null` arguments gracefully by converting them to the string "null".
+
+**10. String ReplaceFirst and Regex**
+```java
+public class ReplaceFirstTest {
+    public static void main(String[] args) {
+        String str = "abababa";
+        String result = str.replaceFirst("aba", "X");
+        System.out.println(result);
+    }
+}
+```
+**Output:**
+```
+Xbaba
+```
+**Explanation:**
+* replaceFirst() replaces only the first occurrence of the regex pattern.
+
+**11. String IndexOf and Unicode**
+```java
+public class UnicodeIndex {
+    public static void main(String[] args) {
+        String str = "a\uD83D\uDE00b";
+        System.out.println(str.indexOf("b"));
+    }
+}
+```
+**Output:**
+```
+3
+```
+**Explanation:**
+* `\uD83D\uDE00` is a surrogate pair representing a single Unicode character (a smiley face). `indexOf()` correctly counts it as one character.
+
+**12. String Length and Unicode**
+```java
+public class UnicodeLength {
+    public static void main(String[] args) {
+        String str = "a\uD83D\uDE00b";
+        System.out.println(str.length());
+    }
+}
+**Output:**
+```
+3
+```
+**Explanation:**
+* Even though the unicode smiley face is represented by two char values, it is treated as a single character, thus the length is 3.
+
+**13. String Equals and Case Sensitivity**
+```java
+public class EqualsCase {
+    public static void main(String[] args) {
+        String s1 = "Java";
+        String s2 = "java";
+        System.out.println(s1.equals(s2));
+        System.out.println(s1.equalsIgnoreCase(s2));
+    }
+}
+```
+**Output:**
+false
+true
+**Explanation:**
+* `equals()` performs a case-sensitive comparison, while `equalsIgnoreCase()` ignores case.
+
+**14. String Trim and Unicode Spaces**
+```java
+public class TrimUnicode {
+    public static void main(String[] args) {
+        String str = "\u2005abc\u2005";
+        System.out.println(str.trim().length());
+    }
+}
+```
+**Output:**
+```
+5
+```
+**Explanation:**
+* `trim()` removes only leading and trailing whitespace characters with code points less than or equal to `U+0020`. `\u2005` is a four-per-em space, which is not trimmed.
+
+**15. String ValueOf and Null**
+```java
+public class ValueOfNull {
+    public static void main(String[] args) {
+        String str = String.valueOf(null);
+        System.out.println(str);
+    }
+}
+```
+**Output:**
+```
+null
+```
+**Explanation:**
+* `String.valueOf(null)` returns the string "null".
+
+**16. String RegionMatches**
+```java
+public class RegionMatchesTest {
+    public static void main(String[] args) {
+        String str1 = "ABCDEFG";
+        String str2 = "abcdefg";
+        boolean result = str1.regionMatches(true, 0, str2, 0, 3);
+        System.out.println(result);
+    }
+}
+```
+**Output:**
+```
+true
+```
+**Explanation:**
+* `regionMatches(true, 0, str2, 0, 3)` compares the specified regions of the strings, ignoring case (due to the `true` argument).
+
+**17. String CodePointAt and Surrogate Pairs**
+```java
+public class CodePointAtTest {
+    public static void main(String[] args) {
+        String str = "a\uD83D\uDE00b";
+        System.out.println(str.codePointAt(1));
+    }
+}
+```
+**Output:**
+```
+128512
+```
+**Explanation:**
+* `codePointAt()` returns the Unicode code point at the given index, handling surrogate pairs correctly.
+
+**18. String Concat and Null**
+```java
+public class ConcatNull {
+    public static void main(String[] args) {
+        String str = "abc".concat(null);
+        System.out.println(str);
+    }
+}
+```
+**Output:**
+```
+java.lang.NullPointerException
+```
+**Explanation:**
+* The concat method throws a null pointer exception if the String that is being concatinated is null.
+
+**19. String Matches and Regex Anchors**
+```java
+public class MatchesAnchor {
+    public static void main(String[] args) {
+        String str = "abc\nxyz";
+        System.out.println(str.matches("abc$"));
+    }
+}
+```
+**Output:**
+```
+false
+```
+**Explanation:**
+* The `$` anchor in regex matches the end of the entire string, not just the end of a line. `abc` is not at the end of the entire string.
+
+**20. String Join and Empty Strings**
+```java
+public class StringJoin {
+    public static void main(String[] args) {
+        String result = String.join(",", "a", "", "b");
+        System.out.println(result);
+    }
+}
+```
+**Output:**
+```
+a,,b
+```
+**Explanation:**
+* `String.join()` includes empty strings in the result.
+
+**21. String ReplaceAll and Backreferences**
+```java
+public class ReplaceAllBackref {
+    public static void main(String[] args) {
+        String str = "abc123def456";
+        String result = str.replaceAll("(\\d+)", "[$1]");
+        System.out.println(result);
+    }
+}
+```
+**Output:**
+```
+abc[123]def[456]
+```
+**Explanation:**
+* `$1` in the replacement string refers to the first captured group (the digits).
+
+**22. String ContentEquals and StringBuffer**
+```java
+public class ContentEqualsBuffer {
+    public static void main(String[] args) {
+        String str = "abc";
+        StringBuffer sb = new StringBuffer("abc");
+        System.out.println(str.contentEquals(sb));
+    }
+}
+```
+**Output:**
+```
+true
+```
+**Explanation:**
+* `contentEquals()` compares the character sequence of the string with the character sequence of the `StringBuffer`.
+
+**23. String Format and Floating-Point Precision**
+```java
+public class FormatPrecision {
+    public static void main(String[] args) {
+        System.out.println(String.format("%.2f", 1.12345));
+    }
+}
+```
+**Output:**
+```
+1.12
+```
+**Explanation:**
+* `%.2f` formats a floating-point number with two decimal places, rounding the result.
 ---
 
 ## Exception handling
