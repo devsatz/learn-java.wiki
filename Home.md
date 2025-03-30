@@ -1,6 +1,6 @@
-Welcome to the learn-java wiki!
+# Welcome to the learn-java wiki!
 
-# Java Table of Contents
+## Table of Contents
 
 ## Java coding
 - Java Basics
